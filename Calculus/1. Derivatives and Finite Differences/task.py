@@ -194,10 +194,12 @@ def _(DX, mo, np):
         _yplus = float(_f(x0 + DX))
         _fwd_slope = (_yplus - _y0) / DX
 
-        # Fixed-size window, same for every function: +/- 0.2 on x, +/- 0.6
-        # on y, centered on (x, f(x)).
+        # Window centered on (x, f(x)): +/- 0.2 on x, and on y at least
+        # +/- 0.6 -- widened when the curve is steep so that the point
+        # (x + DX, f(x + DX)) and its label always fit.
         _zoom_xmin, _zoom_xmax = x0 - 0.2, x0 + 0.2
-        _zoom_ymin, _zoom_ymax = _y0 - 0.6, _y0 + 0.6
+        _zoom_half_height = max(0.6, 1.5 * abs(_yplus - _y0))
+        _zoom_ymin, _zoom_ymax = _y0 - _zoom_half_height, _y0 + _zoom_half_height
 
         _fig_main, _ax_main = plt.subplots(figsize=(5.5, 5))
         _xs, _ys = _safe_curve(_f, _domain)
@@ -430,8 +432,8 @@ def _(
         set_square_trace(_trace)
 
     square_table_values = [
-        float(square_table_0.value), float(square_table_1.value), float(square_table_2.value),
-        float(square_table_3.value), float(square_table_4.value),
+        float(square_table_0.value or 0.0), float(square_table_1.value or 0.0), float(square_table_2.value or 0.0),
+        float(square_table_3.value or 0.0), float(square_table_4.value or 0.0),
     ]
     # Every table point is graded independently -- not just one target x
     # (the slider's position is never checked either). Each point's true
@@ -587,8 +589,8 @@ def _(
         set_cube_trace(_trace)
 
     cube_table_values = [
-        float(cube_table_0.value), float(cube_table_1.value), float(cube_table_2.value),
-        float(cube_table_3.value), float(cube_table_4.value),
+        float(cube_table_0.value or 0.0), float(cube_table_1.value or 0.0), float(cube_table_2.value or 0.0),
+        float(cube_table_3.value or 0.0), float(cube_table_4.value or 0.0),
     ]
     # Every table point is graded independently -- not just one target x
     # (the slider's position is never checked either). Each point's true
@@ -744,8 +746,8 @@ def _(
         set_sqrt_trace(_trace)
 
     sqrt_table_values = [
-        float(sqrt_table_0.value or 0), float(sqrt_table_1.value or 0), float(sqrt_table_2.value),
-        float(sqrt_table_3.value), float(sqrt_table_4.value),
+        float(sqrt_table_0.value or 0.0), float(sqrt_table_1.value or 0.0), float(sqrt_table_2.value or 0.0),
+        float(sqrt_table_3.value or 0.0), float(sqrt_table_4.value or 0.0),
     ]
     # Every table point is graded independently -- not just one target x
     # (the slider's position is never checked either). Each point's true
@@ -901,8 +903,8 @@ def _(
         set_sin_trace(_trace)
 
     sin_table_values = [
-        float(sin_table_0.value), float(sin_table_1.value), float(sin_table_2.value),
-        float(sin_table_3.value), float(sin_table_4.value),
+        float(sin_table_0.value or 0.0), float(sin_table_1.value or 0.0), float(sin_table_2.value or 0.0),
+        float(sin_table_3.value or 0.0), float(sin_table_4.value or 0.0),
     ]
     # Every table point is graded independently -- not just one target x
     # (the slider's position is never checked either). Each point's true
@@ -1058,8 +1060,8 @@ def _(
         set_tan_trace(_trace)
 
     tan_table_values = [
-        float(tan_table_0.value), float(tan_table_1.value), float(tan_table_2.value),
-        float(tan_table_3.value), float(tan_table_4.value),
+        float(tan_table_0.value or 0.0), float(tan_table_1.value or 0.0), float(tan_table_2.value or 0.0),
+        float(tan_table_3.value or 0.0), float(tan_table_4.value or 0.0),
     ]
     # Every table point is graded independently -- not just one target x
     # (the slider's position is never checked either). Each point's true
@@ -1215,8 +1217,8 @@ def _(
         set_exp_trace(_trace)
 
     exp_table_values = [
-        float(exp_table_0.value), float(exp_table_1.value), float(exp_table_2.value),
-        float(exp_table_3.value), float(exp_table_4.value),
+        float(exp_table_0.value or 0.0), float(exp_table_1.value or 0.0), float(exp_table_2.value or 0.0),
+        float(exp_table_3.value or 0.0), float(exp_table_4.value or 0.0),
     ]
     # Every table point is graded independently -- not just one target x
     # (the slider's position is never checked either). Each point's true
@@ -1372,8 +1374,8 @@ def _(
         set_log_trace(_trace)
 
     log_table_values = [
-        float(log_table_0.value), float(log_table_1.value), float(log_table_2.value),
-        float(log_table_3.value), float(log_table_4.value),
+        float(log_table_0.value or 0.0), float(log_table_1.value or 0.0), float(log_table_2.value or 0.0),
+        float(log_table_3.value or 0.0), float(log_table_4.value or 0.0),
     ]
     # Every table point is graded independently -- not just one target x
     # (the slider's position is never checked either). Each point's true
@@ -1529,8 +1531,8 @@ def _(
         set_arcsin_trace(_trace)
 
     arcsin_table_values = [
-        float(arcsin_table_0.value), float(arcsin_table_1.value), float(arcsin_table_2.value),
-        float(arcsin_table_3.value), float(arcsin_table_4.value),
+        float(arcsin_table_0.value or 0.0), float(arcsin_table_1.value or 0.0), float(arcsin_table_2.value or 0.0),
+        float(arcsin_table_3.value or 0.0), float(arcsin_table_4.value or 0.0),
     ]
     # Every table point is graded independently -- not just one target x
     # (the slider's position is never checked either). Each point's true
@@ -1747,6 +1749,7 @@ def _(
         )
 
     utils.checker.save_npz(_answer, utils.checker.get_data_dir() / "answer.npz")
+
     return
 
 

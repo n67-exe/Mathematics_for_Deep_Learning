@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.24.0"
+__generated_with = "0.23.16"
 app = marimo.App(width="full")
 
 
@@ -29,18 +29,18 @@ def _():
     ORDERED_CARDS = np.array([
         r"""Start with the definition of derivative of a function and insert power function:
 
-    $$\frac{df}{dx} = \frac{f(x + dx) - f(x)}{dx}= 
-    \frac{(x + dx)^k - x^k}{dx}$$""",
+$$\frac{df}{dx} = \frac{f(x + dx) - f(x)}{dx}= 
+\frac{(x + dx)^k - x^k}{dx}$$""",
         r"""Open first bracket:
-    $$\frac{x^k + k x^{k - 1} dx + \frac{k (k - 1)}{2} x^{k - 2} (dx)^2 + \dots + (dx)^k - x^k}{dx}$$""",
+$$\frac{x^k + k x^{k - 1} dx + \frac{k (k - 1)}{2} x^{k - 2} (dx)^2 + \dots + (dx)^k - x^k}{dx}$$""",
         r"""First and last terms cancel out:
-    $$\frac{k x^{k - 1} dx + \frac{k (k - 1)}{2} x^{k - 2} (dx)^2 + \dots + (dx)^k}{dx}$$""",
+$$\frac{k x^{k - 1} dx + \frac{k (k - 1)}{2} x^{k - 2} (dx)^2 + \dots + (dx)^k}{dx}$$""",
         r"""$dx$ in denominator cancels out:
-    $$k x^{k - 1} + \frac{k (k - 1)}{2} x^{k - 2} dx + \dots + (dx)^{k - 1}$$""",
+$$k x^{k - 1} + \frac{k (k - 1)}{2} x^{k - 2} dx + \dots + (dx)^{k - 1}$$""",
         r"""Due to infinitesimality of $dx$ all terms except first one are negligible:
-    $$k x^{k - 1}$$""",
+$$k x^{k - 1}$$""",
         r"""So, the derivative of power function is:
-    $$\frac{d x^k}{dx} = k x^{k - 1}$$""",
+$$\frac{d x^k}{dx} = k x^{k - 1}$$""",
     ])
     utils.cards.generate_ordering_inputs(ORDERED_CARDS)
     utils.checker.save_npz({'cards': ORDERED_CARDS}, utils.checker.get_data_dir() / '.correct_cards.npz')
@@ -53,11 +53,13 @@ def _():
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""
-    # Derivative of Power Function
+    mo.md(
+        r"""
+        # Derivative of Power Function
 
-    Order the cards to get a proof of the derivative of the power function
-    """)
+        Order the cards to get a proof of the derivative of the power function
+        """
+    )
     return
 
 
@@ -82,8 +84,6 @@ def _(down_buttons, up_buttons, utils, widget):
 
     # -- start --
     _ordered_cards = utils.checker.load_answer(utils.checker.get_data_dir() / '.correct_cards.npz')['cards']
-    print(_ordered_cards)
-    print(utils.cards)
     utils.cards.save_ordering_answer(_ordered_cards)
     # -- end --
 

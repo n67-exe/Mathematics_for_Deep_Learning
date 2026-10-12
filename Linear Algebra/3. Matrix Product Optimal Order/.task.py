@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.24.0"
+__generated_with = "0.23.16"
 app = marimo.App(width="full")
 
 
@@ -27,10 +27,10 @@ def _():
     import numpy as np
 
     ORDERED_CARDS = np.array([
-        r"""$$CD$$""",
-        r"""$$AB$$""",
-        r"""$$DE$$""",
         r"""$$BC$$""",
+        r"""$$CD$$""",
+        r"""$$DE$$""",
+        r"""$$AB$$""",
     ])
     utils.cards.generate_ordering_inputs(ORDERED_CARDS)
     utils.checker.save_npz({'cards': ORDERED_CARDS}, utils.checker.get_data_dir() / '.correct_cards.npz')
@@ -43,14 +43,16 @@ def _():
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""
-    # Matrix Product
+    mo.md(
+        r"""
+        # Matrix Product
 
-    Reorder the matrix product operations in the optimal
-    order:
+        Reorder the matrix product operations in the optimal
+        order:
 
-    $$A_{5 \times 10} \  B_{10 \times 2}\ C_{2 \times 30}\ D_{30 \times 3}\ E_{3 \times 9}$$
-    """)
+        $$A_{30 \times 2} \  B_{2 \times 20}\ C_{20 \times 30}\ D_{30 \times 30}\ E_{30 \times 20}$$
+        """
+    )
     return
 
 

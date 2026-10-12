@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.24.0"
+__generated_with = "0.23.16"
 app = marimo.App(width="full")
 
 
@@ -28,28 +28,28 @@ def _():
 
     ORDERED_CARDS = np.array([
         r"""Take derivative of a function and insert $f(x) = \sin (x)$:
-    $$\frac{d f(x)}{dx} = \frac{f(x + dx) - f(x)}{dx} = \frac{\sin(x + dx) - \sin(x)}{dx}$$""",
+$$\frac{d f(x)}{dx} = \frac{f(x + dx) - f(x)}{dx} = \frac{\sin(x + dx) - \sin(x)}{dx}$$""",
         r"""Use formula of sinus of sum:
-    $$\sin(a + b) = \sin(a) \cos(b) + \cos(a) \sin(b)$$
-    to expand the first term in the numerator.""",
+$$\sin(a + b) = \sin(a) \cos(b) + \cos(a) \sin(b)$$
+to expand the first term in the numerator.""",
         r"""Expanding the first term in the numerator:
-    $$\frac{\sin(x) \cos(dx) + \cos(x) \sin(dx) - \sin(x)}{dx}$$""",
+$$\frac{\sin(x) \cos(dx) + \cos(x) \sin(dx) - \sin(x)}{dx}$$""",
         r"""Firstly, for small values of $dx$ (The First Wonderful Limit): 
-    $$\sin(dx) \approx dx$$""",
+$$\sin(dx) \approx dx$$""",
         r"""Secondly, for small values of $dx$ (due to the same reason): 
-    $$\cos(dx) = \sqrt{1 - \sin^2 dx} \approx \sqrt{1 - dx^2} \approx 1 - \frac{dx^2}{2}$$""",
+$$\cos(dx) = \sqrt{1 - \sin^2 dx} \approx \sqrt{1 - dx^2} \approx 1 - \frac{dx^2}{2}$$""",
         r"""Substitute the approximations into the expression:
-    $$\frac{\sin(x) \left(1 - \frac{dx^2}{2}\right) + \cos(x) dx - \sin(x)}{dx}$$""",
+$$\frac{\sin(x) \left(1 - \frac{dx^2}{2}\right) + \cos(x) dx - \sin(x)}{dx}$$""",
         r"""Simplify the expression:
-    $$\frac{\sin(x) - \frac{dx^2}{2} \sin(x) + \cos(x) dx - \sin(x)}{dx}$$""",
+$$\frac{\sin(x) - \frac{dx^2}{2} \sin(x) + \cos(x) dx - \sin(x)}{dx}$$""",
         r"""The first and the last term cancels:
-    $$\frac{- \frac{dx^2}{2} \sin(x) + \cos(x) dx}{dx}$$""",
+$$\frac{- \frac{dx^2}{2} \sin(x) + \cos(x) dx}{dx}$$""",
         r"""$dx$ in numerator and in denominator cancels:
-    $$- \frac{dx}{2} \sin(x) + \cos(x)$$""",
+$$- \frac{dx}{2} \sin(x) + \cos(x)$$""",
         r"""For small values of $dx$ first term is negligible:
-    $$\cos(x)$$""",
+$$\cos(x)$$""",
         r"""So, the derivative of $\sin(x)$ is $\cos(x)$:
-    $$\frac{d \sin(x)}{dx} = \cos(x)$$""",
+$$\frac{d \sin(x)}{dx} = \cos(x)$$""",
     ])
     utils.cards.generate_ordering_inputs(ORDERED_CARDS)
     utils.checker.save_npz({'cards': ORDERED_CARDS}, utils.checker.get_data_dir() / '.correct_cards.npz')
@@ -62,11 +62,13 @@ def _():
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""
-    # Derivative of Sine
+    mo.md(
+        r"""
+        # Derivative of Sine
 
-    Order the cards to get a proof of the derivative of sine
-    """)
+        Order the cards to get a proof of the derivative of sine
+        """
+    )
     return
 
 

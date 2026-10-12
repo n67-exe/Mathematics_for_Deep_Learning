@@ -21,7 +21,4 @@ files:
     is_binary: true
     learner_created: false
 status: Solved
-feedback:
-  message: Congratulations!
-  time: "Thu, 08 Oct 2026 23:55:04 UTC"
 record: -1

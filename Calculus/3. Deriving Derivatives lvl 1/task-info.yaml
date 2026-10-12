@@ -9,20 +9,12 @@ files:
   - name: task.py
     visible: true
     learner_created: false
-  - name: tmp/state.npz
+  - name: xinputs.npz
     visible: true
-    learner_created: true
+    is_binary: true
+    learner_created: false
   - name: tmp/xinputs.npz
     visible: true
     learner_created: true
-  - name: xinputs.npz
-    visible: true
-    learner_created: true
-  - name: state.npz
-    visible: true
-    learner_created: true
 status: Solved
-feedback:
-  message: Congratulations!
-  time: "Sat, 10 Oct 2026 10:47:38 UTC"
 record: -1

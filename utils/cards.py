@@ -318,6 +318,7 @@ def generate_ordering_inputs(
         shuffled = ordered_cards[np.random.permutation(len(ordered_cards))]
         checker.save_npz({cards_key: shuffled}, private_path)
         shutil.copy(private_path, inputs_path)
+        checker.refresh_preserved_inputs(inputs_path)
         if stale:
             # The authored cards changed -- any saved reordering
             # (state.npz) refers to the OLD sequence and is meaningless
@@ -435,6 +436,7 @@ def generate_matching_inputs(
         shuffled = matching_cards[np.random.permutation(len(matching_cards))]
         checker.save_npz({fixed_key: fixed_cards, matching_key: shuffled}, private_path)
         shutil.copy(private_path, inputs_path)
+        checker.refresh_preserved_inputs(inputs_path)
         if stale:
             # The authored cards changed -- any saved reordering
             # (state.npz) refers to the OLD sequence and is meaningless

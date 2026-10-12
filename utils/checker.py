@@ -455,6 +455,20 @@ def _restore_or_delete(backup: Path, target: Path):
         target.unlink(missing_ok=True)
 
 
+def refresh_preserved_inputs(inputs_path: str | Path):
+    """Make the end-of-run restore bring back the current `inputs_path`.
+
+    check_code_task() puts the caller's original `xinputs.npz` back when a run
+    ends. A task that regenerates its inputs because the shipped file is stale
+    (for example when card texts were edited) calls this right after writing
+    the new file; otherwise the stale original would overwrite it and the
+    problem would repeat on every run. Does nothing outside a grading run.
+    """
+    preserved = get_data_dir() / '_original_xinputs.npz'
+    if preserved.exists():
+        _replace_with_copy(Path(inputs_path), preserved)
+
+
 def check_code_task():
     """Run the code-task checker and restore student-visible input data."""
     # Unlike the checker's own hidden working files, these two live at the
@@ -492,13 +506,16 @@ def check_code_task():
             public_inputs = data_dir / 'inputs_public.npz'
             inputs_restored = False
 
-            if original_inputs.exists():
-                _replace_with_copy(original_inputs, active_inputs)
-                inputs_restored = True
-            elif public_inputs.exists():
-                # A task without initial inputs may generate its public
-                # inputs while the teacher notebook is being executed.
+            if public_inputs.exists():
+                # The teacher notebook has just generated the public inputs
+                # from scratch, so they are the current ones. Putting the
+                # shipped copy back instead would keep a stale file alive
+                # forever: every later run would regenerate, mismatch and
+                # throw the student's saved progress away again.
                 _replace_with_copy(public_inputs, active_inputs)
+                inputs_restored = True
+            elif original_inputs.exists():
+                _replace_with_copy(original_inputs, active_inputs)
                 inputs_restored = True
             elif active_inputs.exists():
                 # No public stage exists for this task at all (e.g. cards

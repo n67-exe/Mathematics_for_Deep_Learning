@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.24.0"
+__generated_with = "0.23.16"
 app = marimo.App(width="full")
 
 
@@ -31,11 +31,13 @@ def _():
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""
-    # Derivative of Sine
+    mo.md(
+        r"""
+        # Derivative of Sine
 
-    Order the cards to get a proof of the derivative of sine
-    """)
+        Order the cards to get a proof of the derivative of sine
+        """
+    )
     return
 
 
@@ -54,7 +56,7 @@ def _(CARDS, get_order, mo, set_order, utils):
 
 
 @app.cell(hide_code=True)
-def _(down_buttons, up_buttons, widget):
+def _(down_buttons, up_buttons, utils, widget):
     # Referencing both arrays in another cell keeps their callbacks registered.
     _controls = down_buttons, up_buttons
 

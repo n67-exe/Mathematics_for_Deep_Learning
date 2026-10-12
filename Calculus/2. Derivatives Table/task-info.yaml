@@ -13,11 +13,5 @@ files:
     visible: true
     is_binary: true
     learner_created: false
-  - name: state.npz
-    visible: true
-    learner_created: true
 status: Solved
-feedback:
-  message: Congratulations!
-  time: "Thu, 08 Oct 2026 20:35:43 UTC"
 record: -1

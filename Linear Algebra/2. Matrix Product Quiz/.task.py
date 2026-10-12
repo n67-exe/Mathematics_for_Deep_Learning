@@ -29,66 +29,66 @@ def _():
 
     STATEMENTS = np.array([
         r"""$\forall A \in \mathbb R^{N \times N}$ and
-    $\forall \mathbf x \in \mathbb R^M \Rightarrow
-    A \mathbf x \in \mathbb R^N$""",
+$\forall \mathbf x \in \mathbb R^M \Rightarrow
+A \mathbf x \in \mathbb R^N$""",
         r"""$\forall A \in \mathbb R^{N \times N}$ and
-    $\forall \mathbf x \in \mathbb R^N \Rightarrow
-    A \mathbf x \in \mathbb R^N$""",
+$\forall \mathbf x \in \mathbb R^N \Rightarrow
+A \mathbf x \in \mathbb R^N$""",
         r"""$\forall A \in \mathbb R^{N \times K}$ and
-    $\forall B \in \mathbb R^{K \times M} \Rightarrow
-    A B \in \mathbb R^{N \times M}$""",
+$\forall B \in \mathbb R^{K \times M} \Rightarrow
+A B \in \mathbb R^{N \times M}$""",
         r"""$\forall A \in \mathbb R^{N \times N}$ and
-    $\forall B \in \mathbb R^{K \times M} \Rightarrow
-    A B \in \mathbb R^{N \times M}$""",
+$\forall B \in \mathbb R^{K \times M} \Rightarrow
+A B \in \mathbb R^{N \times M}$""",
         r"""$\forall A = \begin{bmatrix}
-      \mathbf a_1 &
-      \dots &
-      \mathbf a_N
-    \end{bmatrix} \in \mathbb R^{K \times N}$
+  \mathbf a_1 &
+  \dots &
+  \mathbf a_N
+\end{bmatrix} \in \mathbb R^{K \times N}$
 
-    and
+and
 
-    $\forall B = \begin{bmatrix}
-      \mathbf b_1 & \dots & \mathbf b_M
-    \end{bmatrix} \in \mathbb R^{K \times M} \Rightarrow$
+$\forall B = \begin{bmatrix}
+  \mathbf b_1 & \dots & \mathbf b_M
+\end{bmatrix} \in \mathbb R^{K \times M} \Rightarrow$
 
-    $A^T B = \begin{bmatrix}
-      \left<\mathbf a_1, \mathbf b_1\right> & \dots & \left<\mathbf a_1, \mathbf b_M\right> \\
-      \vdots & \ddots & \vdots \\
-      \left<\mathbf a_N, \mathbf b_1\right> & \dots & \left<\mathbf a_N, \mathbf b_M\right>
-    \end{bmatrix} \in \mathbb R^{N \times M}$""",
+$A^T B = \begin{bmatrix}
+  \left<\mathbf a_1, \mathbf b_1\right> & \dots & \left<\mathbf a_1, \mathbf b_M\right> \\
+  \vdots & \ddots & \vdots \\
+  \left<\mathbf a_N, \mathbf b_1\right> & \dots & \left<\mathbf a_N, \mathbf b_M\right>
+\end{bmatrix} \in \mathbb R^{N \times M}$""",
         r"""$\forall A \in \mathbb R^{K \times N}$ and
-    $\forall B = \begin{bmatrix}
-      \mathbf b_1 & \dots & \mathbf b_M
-    \end{bmatrix} \in \mathbb R^{K \times M} \Rightarrow$
-    $A^T B = \begin{bmatrix}
-      A^T \mathbf b_1 & \dots & A^T \mathbf b_M
-    \end{bmatrix} \in \mathbb R^{N \times M}$""",
+$\forall B = \begin{bmatrix}
+  \mathbf b_1 & \dots & \mathbf b_M
+\end{bmatrix} \in \mathbb R^{K \times M} \Rightarrow$
+$A^T B = \begin{bmatrix}
+  A^T \mathbf b_1 & \dots & A^T \mathbf b_M
+\end{bmatrix} \in \mathbb R^{N \times M}$""",
         r"""$\forall B \in \mathbb R^{K \times M}$ and
-    $\forall A = \begin{bmatrix}
-      \mathbf a_1 & \dots & \mathbf a_N
-    \end{bmatrix} \in \mathbb R^{K \times N} \Rightarrow$
-    $A^T B = \begin{bmatrix}
-      \mathbf a_1^T B \\ \vdots \\ \mathbf a_N^T B
-    \end{bmatrix} \in \mathbb R^{N \times M}$""",
+$\forall A = \begin{bmatrix}
+  \mathbf a_1 & \dots & \mathbf a_N
+\end{bmatrix} \in \mathbb R^{K \times N} \Rightarrow$
+$A^T B = \begin{bmatrix}
+  \mathbf a_1^T B \\ \vdots \\ \mathbf a_N^T B
+\end{bmatrix} \in \mathbb R^{N \times M}$""",
         r"""Suppose that we want to calculate the product $A B$ and we realise
-    that matrix $A$ contains zeros in $50\%$ of the positions. That
-    means that we can perform $50\%$ less operations of multiplication to
-    calculate $AB$""",
+that matrix $A$ contains zeros in $50\%$ of the positions. That
+means that we can perform $50\%$ less operations of multiplication to
+calculate $AB$""",
         r"""Suppose that we want to calculate the product $A B$ and we realise
-    that both matrices $A$ and $B$ contains zeros in $50\%$ of the
-    positions. That
-    means that we can perform $75\%$ less operations of multiplication to
-    calculate $AB$""",
+that both matrices $A$ and $B$ contains zeros in $50\%$ of the
+positions. That
+means that we can perform $75\%$ less operations of multiplication to
+calculate $AB$""",
         r"""Matrix product $AB$ is always equal to elementwise matrix
-    product $A \cdot B$""",
+product $A \cdot B$""",
         r"""$\forall \alpha, \beta \in \mathbb R$, $\forall \mathbf x \in \mathbb R^M$ and
-    $\forall A, B \in \mathbb R^{N \times M} \Rightarrow$
-    $(\alpha A + \beta B ) \mathbf x = \alpha A \mathbf x + \beta B \mathbf x$""",
+$\forall A, B \in \mathbb R^{N \times M} \Rightarrow$
+$(\alpha A + \beta B ) \mathbf x = \alpha A \mathbf x + \beta B \mathbf x$""",
         r"""$\forall \alpha, \beta \in \mathbb R$,
-    $\forall \mathbf x, \mathbf y \in \mathbb R^M$ and
-    $\forall A \in \mathbb R^{N \times M} \Rightarrow$
-    $A (\alpha \mathbf x + \beta \mathbf y)  = \alpha A \mathbf x + \beta A \mathbf y$""",
+$\forall \mathbf x, \mathbf y \in \mathbb R^M$ and
+$\forall A \in \mathbb R^{N \times M} \Rightarrow$
+$A (\alpha \mathbf x + \beta \mathbf y)  = \alpha A \mathbf x + \beta A \mathbf y$""",
     ])
     CORRECT = np.array([False, True, True, False, True, True, True, True, False, False, True, True])
 
@@ -142,16 +142,19 @@ def _():
         _hidden_state_path.unlink(missing_ok=True)
         set_selected(_preview_selected)
     # -- end --
+
     return CARDS, get_selected, mo, set_selected, utils
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md("""
-    # Matrix Product Quiz
+    mo.md(
+        """
+        # Matrix Product Quiz
 
-    Select the correct statements.
-    """)
+        Select the correct statements.
+        """
+    )
     return
 
 
