@@ -1,0 +1,32 @@
+type: marketplace
+title: Mathematics for Deep Learning
+language: English
+summary: |
+  Deep Learning course, part 1. This part of the course concentrates on the mathematical
+  phenomena that occur in Neural Networks, both during training and inference.
+  The main objective of this part is to demonstrate, how the training happens,
+  and which mathematical concepts play an important role in it.
+programming_language: Python
+programming_language_version: 3.12
+environment: unittest
+content:
+  - Calculus
+  - Linear Algebra
+  - Probability
+  - Training a Network
+additional_files:
+  - name: requirements.txt
+  - name: utils/hidden.py
+  - name: utils/__init__.py
+  - name: utils/cards.py
+  - name: utils/checker.py
+  - name: utils/nb_executor.py
+  - name: utils/run_checks.py
+  - name: utils/prepublish.py
+  - name: CLAUDE.md
+mode: Study
+vendor:
+  name: JetBrains s.r.o.
+  email: support@jetbrains.com
+  url: https://www.jetbrains.com/
+yaml_version: 6
