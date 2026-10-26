@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.23.16"
+__generated_with = "0.24.0"
 app = marimo.App(width="full")
 
 
@@ -12,7 +12,7 @@ def _():
     import marimo as mo
     from pathlib import Path
 
-    sys.path.append(str(Path(__file__).resolve().parents[3]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
     import utils
 
@@ -30,7 +30,7 @@ def _():
 
     CARDS = utils.cards.load_ordering_cards()
     get_order, set_order = utils.cards.init_ordering_state(mo, CARDS)
-    return CARDS, ORDERED_CARDS, get_order, mo, set_order, utils
+    return CARDS, get_order, mo, set_order, utils
 
 
 @app.cell(hide_code=True)
@@ -48,7 +48,7 @@ def _(CARDS, get_order, mo, set_order, utils):
 
 
 @app.cell(hide_code=True)
-def _(ORDERED_CARDS, down_buttons, up_buttons, utils, widget):
+def _(down_buttons, up_buttons, widget):
     # Referencing both arrays in another cell keeps their callbacks registered.
     _controls = down_buttons, up_buttons
 
