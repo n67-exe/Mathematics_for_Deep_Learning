@@ -13,8 +13,5 @@ files:
     visible: true
     is_binary: true
     learner_created: false
-  - name: __marimo__/session/.task.py.json
-    visible: true
-    learner_created: true
 status: Solved
 record: -1

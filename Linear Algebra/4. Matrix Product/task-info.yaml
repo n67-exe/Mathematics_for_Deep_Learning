@@ -20,8 +20,5 @@ files:
     visible: true
     is_binary: true
     learner_created: false
-status: Failed
-feedback:
-  message: Failure
-  time: "Mon, 12 Oct 2026 13:18:47 UTC"
+status: Unchecked
 record: -1
