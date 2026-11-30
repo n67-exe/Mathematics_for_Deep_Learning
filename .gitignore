@@ -109,6 +109,9 @@ pyrightconfig.json
 profile_default/
 ipython_config.py
 
+# Marimo
+__marimo__/
+
 
 
 ## Jupyter Notebook
