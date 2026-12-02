@@ -123,5 +123,20 @@ files:
   - name: src/datasets/wikitext.py
     visible: true
     learner_created: false
+  - name: src/models/transformer/__init__.py
+    visible: true
+    learner_created: false
+  - name: src/models/transformer/attention.py
+    visible: true
+    learner_created: false
+  - name: src/models/transformer/gpt.py
+    visible: true
+    learner_created: false
+  - name: src/models/transformer/vit.py
+    visible: true
+    learner_created: false
+  - name: src/utils/device.py
+    visible: true
+    learner_created: false
 status: Unchecked
 record: -1
